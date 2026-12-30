@@ -42,11 +42,11 @@ test('rejects credentials that do not match the mock account', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Try invalid credentials' }));
 
   expect(screen.getByText('Not logged in')).toBeInTheDocument();
-  expect(localStorage.getItem('peopledesk-user')).toBeNull();
+  expect(localStorage.getItem('hrdesk-user')).toBeNull();
 });
 
 test('clears a saved session that does not match the mock account', () => {
-  localStorage.setItem('peopledesk-user', 'any@example.com');
+  localStorage.setItem('hrdesk-user', 'any@example.com');
   window.history.pushState({}, '', '/dashboard');
 
   render(
@@ -56,7 +56,7 @@ test('clears a saved session that does not match the mock account', () => {
   );
 
   expect(screen.getByRole('heading', { name: /login to your account/i })).toBeInTheDocument();
-  expect(localStorage.getItem('peopledesk-user')).toBeNull();
+  expect(localStorage.getItem('hrdesk-user')).toBeNull();
 });
 
 test('lands on the dashboard after login and opens Employees from navigation', async () => {
@@ -70,7 +70,7 @@ test('lands on the dashboard after login and opens Employees from navigation', a
     target: { value: MOCK_CREDENTIALS.email }
   });
   fireEvent.change(screen.getByPlaceholderText('Enter your password'), {
-    target: { value: MOCK_CREDENTIALS.password }
+    target: { value: MOCK_CREDENTIALS.password.trim() }
   });
   fireEvent.click(screen.getByRole('button', { name: 'Login' }));
 
@@ -84,7 +84,7 @@ test('lands on the dashboard after login and opens Employees from navigation', a
 });
 
 test('shows an employee profile and returns to the employee list', async () => {
-  localStorage.setItem('peopledesk-user', 'demo@peopledesk.com');
+  localStorage.setItem('hrdesk-user', MOCK_CREDENTIALS.email);
   window.history.pushState({}, '', '/employees/1');
 
   render(
@@ -104,7 +104,7 @@ test('shows an employee profile and returns to the employee list', async () => {
 });
 
 test('paginates employee rows and updates the displayed range', () => {
-  localStorage.setItem('peopledesk-user', 'demo@peopledesk.com');
+  localStorage.setItem('hrdesk-user', MOCK_CREDENTIALS.email);
   window.history.pushState({}, '', '/employees');
 
   render(
@@ -132,7 +132,7 @@ test('paginates employee rows and updates the displayed range', () => {
 });
 
 test('combines employee search with department and status filters', () => {
-  localStorage.setItem('peopledesk-user', 'demo@peopledesk.com');
+  localStorage.setItem('hrdesk-user', MOCK_CREDENTIALS.email);
   window.history.pushState({}, '', '/employees');
 
   render(
@@ -163,7 +163,7 @@ test('combines employee search with department and status filters', () => {
 });
 
 test('sorts employees by name and joining date', () => {
-  localStorage.setItem('peopledesk-user', 'demo@peopledesk.com');
+  localStorage.setItem('hrdesk-user', MOCK_CREDENTIALS.email);
   window.history.pushState({}, '', '/employees');
 
   render(
@@ -190,7 +190,7 @@ test('sorts employees by name and joining date', () => {
 });
 
 test('opens the user menu and logs out from it', async () => {
-  localStorage.setItem('peopledesk-user', 'demo@peopledesk.com');
+  localStorage.setItem('hrdesk-user', MOCK_CREDENTIALS.email);
   window.history.pushState({}, '', '/dashboard');
 
   render(
@@ -205,17 +205,17 @@ test('opens the user menu and logs out from it', async () => {
 
   const userMenu = screen.getByRole('group', { name: 'User menu' });
   expect(userMenu).toBeInTheDocument();
-  expect(screen.getByText('demo@peopledesk')).toBeInTheDocument();
-  expect(localStorage.getItem('peopledesk-user')).toBe('demo@peopledesk.com');
+  expect(screen.getByText(MOCK_CREDENTIALS.email.slice(0, 15))).toBeInTheDocument();
+  expect(localStorage.getItem('hrdesk-user')).toBe(MOCK_CREDENTIALS.email);
 
   fireEvent.click(within(userMenu).getByRole('button', { name: 'Logout' }));
 
   expect(await screen.findByRole('heading', { name: /login to your account/i })).toBeInTheDocument();
-  expect(localStorage.getItem('peopledesk-user')).toBeNull();
+  expect(localStorage.getItem('hrdesk-user')).toBeNull();
 });
 
 test('closes the user menu from its trigger, outside click, or Escape', () => {
-  localStorage.setItem('peopledesk-user', 'demo@peopledesk.com');
+  localStorage.setItem('hrdesk-user', MOCK_CREDENTIALS.email);
   window.history.pushState({}, '', '/dashboard');
 
   render(
@@ -240,7 +240,7 @@ test('closes the user menu from its trigger, outside click, or Escape', () => {
 });
 
 test('opens and closes navigation on the dashboard and employees pages', async () => {
-  localStorage.setItem('peopledesk-user', 'demo@peopledesk.com');
+  localStorage.setItem('hrdesk-user', MOCK_CREDENTIALS.email);
   window.history.pushState({}, '', '/dashboard');
 
   render(
@@ -266,7 +266,7 @@ test('opens and closes navigation on the dashboard and employees pages', async (
 test('opens the mobile navigation as a drawer and closes it from inside', () => {
   const originalWidth = window.innerWidth;
   Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
-  localStorage.setItem('peopledesk-user', 'demo@peopledesk.com');
+  localStorage.setItem('hrdesk-user', MOCK_CREDENTIALS.email);
   window.history.pushState({}, '', '/dashboard');
 
   try {

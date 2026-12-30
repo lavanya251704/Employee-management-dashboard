@@ -15,13 +15,13 @@ export const MOCK_CREDENTIALS = {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
-    const savedUser = localStorage.getItem("peopledesk-user");
+    const savedUser = localStorage.getItem("hrdesk-user");
 
     if (savedUser?.trim().toLowerCase() === MOCK_CREDENTIALS.email) {
       return MOCK_CREDENTIALS.email;
     }
 
-    localStorage.removeItem("peopledesk-user");
+    localStorage.removeItem("hrdesk-user");
     return null;
   });
 
@@ -29,16 +29,18 @@ export function AuthProvider({ children }) {
   const login = useCallback((email, password) => {
     const normalizedEmail =
       typeof email === "string" ? email.trim().toLowerCase() : "";
+    const normalizedPassword =
+      typeof password === "string" ? password.trim() : "";
 
     if (
       normalizedEmail !== MOCK_CREDENTIALS.email ||
-      password !== MOCK_CREDENTIALS.password
+      normalizedPassword !== MOCK_CREDENTIALS.password.trim()
     ) {
       return false;
     }
 
     localStorage.setItem(
-      "peopledesk-user",
+      "hrdesk-user",
       MOCK_CREDENTIALS.email
     );
 
@@ -49,7 +51,7 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => {
 
-    localStorage.removeItem("peopledesk-user");
+    localStorage.removeItem("hrdesk-user");
 
     setUser(null);
   }, []);
