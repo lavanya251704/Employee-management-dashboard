@@ -75,7 +75,7 @@ function Login() {
 
       <section className="login-art">
 
-        <h2>PeopleDesk</h2>
+        <h2>HRDesk</h2>
 
         <div className="art-copy">
           <span>PEOPLE FIRST. WORK SMARTER.</span>
