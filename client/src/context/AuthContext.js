@@ -9,8 +9,8 @@ import {
 const AuthContext = createContext(null);
 
 export const MOCK_CREDENTIALS = {
-  email: "demo@peopledesk.com",
-  password: "nexa@123"
+  email: "demo@hrdesk.com",
+  password: " d@mo2O26"
 };
 
 export function AuthProvider({ children }) {
